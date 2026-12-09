@@ -62,13 +62,13 @@ html:not(.js) .loader{display:none}
   transition:background-color .45s var(--ease-out-expo),color .45s var(--ease-out-expo),border-color .45s,box-shadow .45s var(--ease-out-expo),transform .25s var(--ease-out-expo);-webkit-tap-highlight-color:transparent}
 .btn:hover{background:var(--sage-d);box-shadow:0 18px 34px -18px rgba(60,72,52,.75)}
 .btn:active{transform:scale(.97)}
-.btn:focus-visible,.shop:focus-visible,.pbuy summary:focus-visible{outline:2px solid var(--sage-l);outline-offset:3px}
-.btn__ico{flex:none;position:relative;display:grid;place-items:center;width:2.7em;height:2.7em;border-radius:50%;background:rgba(255,255,255,.16);overflow:hidden;transition:background-color .45s var(--ease-out-expo),color .45s}
-.btn__ico svg{width:15px;height:10px;fill:none;stroke:currentColor;stroke-width:1.3;transition:transform .6s var(--ease-out-expo)}
-.btn__ico svg+svg{position:absolute;transform:translateX(-260%)}
+.btn:focus-visible,.shop:focus-visible{outline:2px solid var(--sage-l);outline-offset:3px}
+.btn__ico{flex:none;position:relative;display:grid;place-items:center;width:2.7em;height:2.7em;border-radius:50%;background:rgba(255,255,255,.16);overflow:hidden;clip-path:circle(50% at 50% 50%);isolation:isolate;transition:background-color .45s var(--ease-out-expo),color .45s}
+.btn__ico svg{grid-area:1/1;width:35%;height:auto;fill:none;stroke:currentColor;stroke-width:1.3;transition:transform .6s var(--ease-out-expo),opacity .3s}
+.btn__ico svg+svg{transform:translateX(-200%);opacity:0}
 .btn:hover .btn__ico{background:#fff;color:var(--sage-d)}
-.btn:hover .btn__ico svg:first-child{transform:translateX(260%)}
-.btn:hover .btn__ico svg+svg{transform:translateX(0)}
+.btn:hover .btn__ico svg:first-child{transform:translateX(200%);opacity:0}
+.btn:hover .btn__ico svg+svg{transform:translateX(0);opacity:1}
 .btn__cart{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.3}
 .btn--lg{padding:.55em .55em .55em 2.1em;font-size:clamp(14px,1.15vw,16px);box-shadow:0 14px 30px -18px rgba(79,92,72,.6)}
 .btn--sm{padding:.75em 1.4em;font-size:12.5px;gap:8px}
@@ -82,7 +82,29 @@ html:not(.js) .loader{display:none}
 .btn--light:hover .btn__ico{background:var(--sage);color:#fff}
 .btn--block{width:100%;justify-content:space-between}
 .hd__menu{display:none}
-@media (max-width:860px){.hd__nav a.roll{display:none}.hd__nav{gap:12px}.hd .logo{width:84px}}
+@media (max-width:860px){.hd__nav a.roll{display:none}.hd__nav{gap:10px}.hd .logo{width:84px}}
+/* phone / tablet menu */
+.hd__burger{display:none;width:44px;height:44px;flex:none;border-radius:50%;place-items:center;background:rgba(247,245,241,.92);color:var(--ink);box-shadow:0 2px 10px rgba(0,0,0,.08);position:relative;z-index:2}
+.hd__burger span{display:block;width:18px;height:1.5px;background:currentColor;position:relative;transition:background-color .2s}
+.hd__burger span::before,.hd__burger span::after{content:"";position:absolute;left:0;width:100%;height:100%;background:currentColor;transition:transform .45s var(--ease-out-expo)}
+.hd__burger span::before{transform:translateY(-6px)}.hd__burger span::after{transform:translateY(6px)}
+.hd__burger[aria-expanded=true] span{background:transparent}
+.hd__burger[aria-expanded=true] span::before{transform:rotate(45deg)}
+.hd__burger[aria-expanded=true] span::after{transform:rotate(-45deg)}
+.hd__burger:focus-visible{outline:2px solid var(--sage-l);outline-offset:2px}
+.mnav{position:fixed;inset:0;z-index:49;display:flex;flex-direction:column;justify-content:center;gap:28px;padding:96px 28px 40px;background:#f7f5f1;opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s}
+.mnav.open{opacity:1;visibility:visible}
+.mnav ul{list-style:none;border-top:1px solid var(--beige-d)}
+.mnav li{border-bottom:1px solid var(--beige-d);opacity:0;transform:translateY(10px);transition:opacity .5s,transform .6s var(--ease-out-expo)}
+.mnav.open li{opacity:1;transform:none}
+.mnav.open li:nth-child(2){transition-delay:.05s}.mnav.open li:nth-child(3){transition-delay:.1s}.mnav.open li:nth-child(4){transition-delay:.15s}.mnav.open li:nth-child(5){transition-delay:.2s}
+.mnav a:not(.btn){display:flex;align-items:baseline;justify-content:space-between;min-height:60px;padding:14px 4px;color:var(--ink)}
+.mnav a b{font-family:var(--en);font-weight:400;font-size:24px}
+.mnav a small{font-size:12px;letter-spacing:.12em;color:var(--ink-2)}
+.hd.menu-open{background:transparent!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;color:var(--ink)!important}
+@media (max-width:860px){.hd__burger{display:grid}}
+body.menu-open .fcta{transform:translate(-50%,140%)!important}
+@media (max-width:400px){.hd__nav .btn--sm{padding:.7em 1em;font-size:12px}}
 
 /* ---------- hero: full-bleed photo anchored right, wall tone extends left (BOTANIST / THREE) ---------- */
 /* photo 1534x1024 (ratio 1.498). Bottles start at 26% of the photo's width → kept at 44vw on every screen */
@@ -209,13 +231,41 @@ section{position:relative}
 .shop--main::after{display:none}
 .shop--main .btn__cart{flex:none}
 .shop--main:hover{background:transparent;color:var(--sage-d)}
-.pbuy{margin-top:8px}
-.pbuy summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;min-height:36px;font-size:11.5px;color:var(--ink-2);letter-spacing:.08em;border-radius:6px;transition:color .3s}
-.pbuy summary::-webkit-details-marker{display:none}
-.pbuy summary::after{content:"";width:7px;height:7px;border-right:1px solid;border-bottom:1px solid;transform:translateY(-2px) rotate(45deg);transition:transform .4s var(--ease-out-expo)}
-.pbuy[open] summary::after{transform:translateY(2px) rotate(-135deg)}
-.pbuy summary:hover{color:var(--sage-d)}
-.pbuy .shops{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding-top:4px}
+.pbuy{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:40px;margin-top:6px;font-size:11.5px;letter-spacing:.08em;color:var(--ink-2);border-radius:6px;transition:color .3s}
+.pbuy svg{width:11px;height:11px;fill:none;stroke:currentColor;stroke-width:1.3;transition:transform .4s var(--ease-out-expo)}
+.pbuy:hover{color:var(--sage-d)}
+.pbuy:hover svg{transform:translateX(3px)}
+.pbuy:focus-visible{outline:2px solid var(--sage-l);outline-offset:2px}
+/* where-to-buy dialog */
+.buydlg{width:min(440px,calc(100% - 32px));max-height:calc(100svh - 32px);margin:auto;padding:0;border:0;border-radius:16px;background:var(--cream);color:var(--ink);box-shadow:0 40px 80px -30px rgba(30,32,28,.5);overflow:auto}
+.buydlg::backdrop{background:rgba(40,42,38,.45);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+.buydlg[open]{animation:dlgIn .45s var(--ease-out-expo)}
+.buydlg[open]::backdrop{animation:fadeIn .35s ease}
+@keyframes dlgIn{from{opacity:0;transform:translateY(16px) scale(.98)}}
+@keyframes fadeIn{from{opacity:0}}
+.buydlg__x{position:absolute;right:10px;top:10px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:var(--ink);transition:background-color .3s}
+.buydlg__x:hover{background:rgba(59,60,56,.08)}
+.buydlg__x:focus-visible{outline:2px solid var(--sage-l)}
+.buydlg__x svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.4}
+.buydlg__vis{display:grid;place-items:center;height:200px;background:radial-gradient(60% 60% at 50% 70%,#fff 0%,rgba(255,255,255,0) 70%),linear-gradient(180deg,#e5e9e0,#efece6)}
+.buydlg__vis img{height:150px;width:auto;max-width:none;object-fit:contain;filter:drop-shadow(0 16px 12px rgba(40,40,30,.2))}
+.buydlg__body{padding:22px 24px 24px;text-align:center}
+.buydlg__cat{font-size:11px;letter-spacing:.16em;color:var(--sage)}
+.buydlg__name{font-family:var(--en);font-weight:400;font-size:22px;line-height:1.3;margin-top:4px}
+.buydlg__meta{font-size:12.5px;color:var(--ink-2);margin-top:4px}
+.buydlg__lead{font-size:12px;color:var(--ink-2);margin:18px 0 10px;letter-spacing:.1em}
+.buydlg .shops{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.buydlg .shop{min-height:48px}
+.buydlg .shop--main{grid-column:1/-1}
+.buydlg__note{margin-top:14px;font-size:11px;color:var(--ink-2)}
+@media (max-width:640px){
+  .buydlg{width:100%;max-width:none;margin:auto 0 0;border-radius:18px 18px 0 0;max-height:88svh}
+  .buydlg[open]{animation:sheetIn .5s var(--ease-out-expo)}
+  @keyframes sheetIn{from{transform:translateY(40%);opacity:.4}}
+  .buydlg__vis{height:150px}
+  .buydlg__vis img{height:112px}
+}
+@media (prefers-reduced-motion:reduce){.buydlg[open],.buydlg[open]::backdrop{animation:none}}
 @media (max-width:1100px){.plist{grid-template-columns:repeat(2,1fr);row-gap:clamp(18px,3vw,28px)}}
 @media (max-width:640px){
   .plist{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin-inline:calc(var(--pad)*-1);padding:0 var(--pad) 8px;scrollbar-width:none}
@@ -338,24 +388,28 @@ section{position:relative}
 .ripple:nth-child(2){animation-delay:-3s}.ripple:nth-child(3){animation-delay:-6s}
 @keyframes ripple{0%{transform:scale(.05);opacity:0}15%{opacity:1}100%{transform:scale(1);opacity:0}}
 .rel__noise{position:absolute;inset:0;opacity:.35;mix-blend-mode:soft-light}
-.rel__pin{position:relative;height:100svh;min-height:600px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:90px var(--pad) 60px;text-align:center}
+.rel__pin{position:relative;height:100svh;min-height:600px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:72px var(--pad) 44px;text-align:center}
+.rel__pin>*{flex:none}
 .rel__sub{font-family:var(--ja);font-size:clamp(15px,1.4vw,18px);letter-spacing:.24em;margin-top:12px;opacity:.9}
-.tri{--R:clamp(74px,min(8.5vw,12svh),130px);--d:calc(var(--R)*1.62);position:relative;width:calc(var(--R)*2 + var(--d));aspect-ratio:1;margin-top:clamp(10px,2vw,30px)}
+.tri{--R:clamp(56px,min(8.5vw,9.5svh),130px);--d:calc(var(--R)*1.62);position:relative;width:calc(var(--R)*2 + var(--d));aspect-ratio:1;margin-top:clamp(10px,2vw,30px)}
 .tri__rot{position:absolute;inset:0;will-change:transform}
 .tri__orbit{position:absolute;inset:calc(var(--d)/2);border-radius:50%;border:1.5px solid rgba(247,245,241,.55)}
 .tri__item{position:absolute;left:50%;top:50%;width:var(--d);height:var(--d);margin:calc(var(--d)/-2) 0 0 calc(var(--d)/-2)}
-.tri__c{scale:1;width:100%;height:100%;border-radius:50%;border:1.5px solid var(--cream);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:rgba(51,65,75,.35);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);transition:background .6s,color .6s,scale .6s var(--ease-out-expo)}
-.tri__c .no{font-family:var(--en-sans);font-size:12px;letter-spacing:.1em;padding:0 8px 4px;border-bottom:1px solid currentColor}
-.tri__c .t{font-family:var(--ja);font-size:clamp(12px,1.2vw,15px);line-height:1.6;letter-spacing:.12em;font-weight:500}
+.tri__c{scale:1;width:100%;height:100%;border-radius:50%;border:1.5px solid var(--cream);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(6px,calc(var(--R) * .09),10px);background:rgba(51,65,75,.35);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);transition:background .6s,color .6s,scale .6s var(--ease-out-expo)}
+.tri__c .no{font-family:var(--en-sans);font-size:clamp(10px,calc(var(--R) * .13),12px);letter-spacing:.1em;padding:0 8px 4px;border-bottom:1px solid currentColor}
+.tri__c .t{font-family:var(--ja);font-size:clamp(10.5px,calc(var(--R) * .158),15px);line-height:1.6;letter-spacing:.05em;padding:0 6%;font-weight:500;word-break:keep-all}
 .tri__item.on .tri__c{background:var(--beige);color:var(--sage-d);scale:1.06}
-.drop{width:22px;height:30px;margin:-8px auto 0;background:var(--cream);border-radius:50% 50% 50% 50%/60% 60% 40% 40%;clip-path:path('M11 0 C 11 0 22 15 22 20 A 11 11 0 0 1 0 20 C 0 15 11 0 11 0 Z');position:relative;z-index:2}
-.rel__desc{width:100%;min-height:130px;margin-top:16px;max-width:520px;position:relative}
+.drop{flex:none;width:22px;height:30px;margin:14px auto 0;background:var(--cream);border-radius:50% 50% 50% 50%/60% 60% 40% 40%;clip-path:path('M11 0 C 11 0 22 15 22 20 A 11 11 0 0 1 0 20 C 0 15 11 0 11 0 Z');position:relative;z-index:2}
+.rel__desc{width:100%;min-height:124px;margin-top:12px;max-width:520px;position:relative}
+.drop.drip{animation:drip2 .9s var(--ease-out-expo)}
+@keyframes drip2{0%{transform:translateY(-14px) scale(.6);opacity:0}60%{opacity:1}100%{transform:none}}
+@media (max-height:760px){.rel__phrase{display:none}}
 .rel__desc > div{position:absolute;inset:0 0 auto;opacity:0;transform:translateY(12px);transition:opacity .6s,transform .8s var(--ease-out-expo)}
 .rel__desc > div.on{opacity:1;transform:none}
 .rel__desc h3{font-family:var(--ja);font-weight:500;font-size:18px;letter-spacing:.18em}
 .rel__desc p{font-size:13.5px;line-height:2.1;opacity:.85;margin-top:10px}
 .rel__phrase{position:absolute;bottom:28px;left:0;right:0;font-family:var(--en);font-style:italic;font-size:13px;opacity:.6;letter-spacing:.1em}
-@media (max-width:767px){.tri{--R:min(23vw,12svh)}.rel__pin{padding-top:70px}.rel__desc{min-height:170px}}
+@media (max-width:767px){.tri{--R:min(23vw,10svh)}.rel__pin{padding-top:64px}.rel__desc{min-height:170px}}
 
 /* ---------- offer ---------- */
 .offer{background:var(--cream)}
@@ -455,8 +509,19 @@ section{position:relative}
     <a class="roll" href="#steps"><span data-t="4-Step Care">4-Step Care</span></a>
     <a class="roll" href="#voice"><span data-t="Voice">Voice</span></a>
     <a class="btn btn--sm" href="#offer"><svg class="btn__cart" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 3h2.2l1.9 9.2h9.4L17.4 6H5"/><circle cx="7.5" cy="16" r="1.2"/><circle cx="14" cy="16" r="1.2"/></svg>初回限定セット</a>
+    <button class="hd__burger" type="button" aria-label="メニューを開く" aria-expanded="false" aria-controls="mnav"><span></span></button>
   </nav>
 </header>
+<nav class="mnav" id="mnav" aria-label="メニュー" hidden>
+  <ul>
+    <li><a href="#concept"><b>Concept</b><small>ブランドについて</small></a></li>
+    <li><a href="#lineup"><b>Line up</b><small>商品ラインアップ</small></a></li>
+    <li><a href="#steps"><b>4-Step Care</b><small>使い方</small></a></li>
+    <li><a href="#voice"><b>Voice</b><small>お客様の声</small></a></li>
+    <li><a href="#reliance"><b>Reliance</b><small>安心へのこだわり</small></a></li>
+  </ul>
+  <a class="btn btn--lg btn--block" href="#offer">初回限定セットを試す<span class="btn__ico" aria-hidden="true"><svg viewBox="0 0 16 10"><path d="M0 5h14M10 1l4 4-4 4"/></svg><svg viewBox="0 0 16 10"><path d="M0 5h14M10 1l4 4-4 4"/></svg></span></a>
+</nav>
 
 <main id="top">
 
@@ -538,7 +603,7 @@ section{position:relative}
         <p class="pitem__meta"><span>120g</span><strong>¥2,800<small>税込</small></strong></p>
         <div class="pitem__buy">
           <a class="shop shop--main" href="#"><svg class="btn__cart" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 3h2.2l1.9 9.2h9.4L17.4 6H5"/><circle cx="7.5" cy="16" r="1.2"/><circle cx="14" cy="16" r="1.2"/></svg>公式ショップで購入</a>
-          <details class="pbuy"><summary>その他のショップで購入</summary><div class="shops"><a class="shop" href="#">Amazon</a><a class="shop" href="#">楽天市場</a><a class="shop" href="#">Yahoo!</a><a class="shop" href="#">LOHACO</a></div></details>
+          <button class="pbuy" type="button" aria-haspopup="dialog" data-buy="wash" data-img="img/p-wash.webp" data-cat="洗顔フォーム" data-name="Gentle Pure Wash" data-meta="120g　¥2,800（税込）">その他のショップで購入<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2.5 8 6l-3.5 3.5"/></svg></button>
         </div>
       </article>
       <article class="pitem" data-rv>
@@ -549,7 +614,7 @@ section{position:relative}
         <p class="pitem__meta"><span>150mL</span><strong>¥3,600<small>税込</small></strong></p>
         <div class="pitem__buy">
           <a class="shop shop--main" href="#"><svg class="btn__cart" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 3h2.2l1.9 9.2h9.4L17.4 6H5"/><circle cx="7.5" cy="16" r="1.2"/><circle cx="14" cy="16" r="1.2"/></svg>公式ショップで購入</a>
-          <details class="pbuy"><summary>その他のショップで購入</summary><div class="shops"><a class="shop" href="#">Amazon</a><a class="shop" href="#">楽天市場</a><a class="shop" href="#">Yahoo!</a><a class="shop" href="#">LOHACO</a></div></details>
+          <button class="pbuy" type="button" aria-haspopup="dialog" data-buy="lotion" data-img="img/p-lotion.webp" data-cat="化粧水" data-name="Hydrate Balancing Lotion" data-meta="150mL　¥3,600（税込）">その他のショップで購入<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2.5 8 6l-3.5 3.5"/></svg></button>
         </div>
       </article>
       <article class="pitem" data-rv>
@@ -560,7 +625,7 @@ section{position:relative}
         <p class="pitem__meta"><span>30mL</span><strong>¥4,200<small>税込</small></strong></p>
         <div class="pitem__buy">
           <a class="shop shop--main" href="#"><svg class="btn__cart" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 3h2.2l1.9 9.2h9.4L17.4 6H5"/><circle cx="7.5" cy="16" r="1.2"/><circle cx="14" cy="16" r="1.2"/></svg>公式ショップで購入</a>
-          <details class="pbuy"><summary>その他のショップで購入</summary><div class="shops"><a class="shop" href="#">Amazon</a><a class="shop" href="#">楽天市場</a><a class="shop" href="#">Yahoo!</a><a class="shop" href="#">LOHACO</a></div></details>
+          <button class="pbuy" type="button" aria-haspopup="dialog" data-buy="serum" data-img="img/p-serum.webp" data-cat="美容液" data-name="Moist Repair Serum" data-meta="30mL　¥4,200（税込）">その他のショップで購入<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2.5 8 6l-3.5 3.5"/></svg></button>
         </div>
       </article>
       <article class="pitem" data-rv>
@@ -571,7 +636,7 @@ section{position:relative}
         <p class="pitem__meta"><span>40g</span><strong>¥3,800<small>税込</small></strong></p>
         <div class="pitem__buy">
           <a class="shop shop--main" href="#"><svg class="btn__cart" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 3h2.2l1.9 9.2h9.4L17.4 6H5"/><circle cx="7.5" cy="16" r="1.2"/><circle cx="14" cy="16" r="1.2"/></svg>公式ショップで購入</a>
-          <details class="pbuy"><summary>その他のショップで購入</summary><div class="shops"><a class="shop" href="#">Amazon</a><a class="shop" href="#">楽天市場</a><a class="shop" href="#">Yahoo!</a><a class="shop" href="#">LOHACO</a></div></details>
+          <button class="pbuy" type="button" aria-haspopup="dialog" data-buy="cream" data-img="img/p-cream.webp" data-cat="保湿クリーム" data-name="Rich Barrier Cream" data-meta="40g　¥3,800（税込）">その他のショップで購入<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2.5 8 6l-3.5 3.5"/></svg></button>
         </div>
       </article>
     </div>
@@ -788,6 +853,21 @@ section{position:relative}
   <small>© 2026 Léclat</small>
 </footer>
 
+<dialog class="buydlg" id="buydlg" aria-labelledby="buydlg-name">
+  <button class="buydlg__x" type="button" aria-label="閉じる" data-close><svg viewBox="0 0 20 20"><path d="M4 4l12 12M16 4 4 16"/></svg></button>
+  <div class="buydlg__vis"><img src="" alt="" data-dlg="img"></div>
+  <div class="buydlg__body">
+    <p class="buydlg__cat" data-dlg="cat"></p>
+    <h2 class="buydlg__name" id="buydlg-name" data-dlg="name"></h2>
+    <p class="buydlg__meta" data-dlg="meta"></p>
+    <p class="buydlg__lead">購入するショップを選んでください</p>
+    <div class="shops">
+      <a class="shop shop--main" href="#"><svg class="btn__cart" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 3h2.2l1.9 9.2h9.4L17.4 6H5"/><circle cx="7.5" cy="16" r="1.2"/><circle cx="14" cy="16" r="1.2"/></svg>公式ショップ</a>
+      <a class="shop" href="#">Amazon</a><a class="shop" href="#">楽天市場</a><a class="shop" href="#">Yahoo!</a><a class="shop" href="#">LOHACO</a>
+    </div>
+    <p class="buydlg__note">※公式ショップ以外は外部サイトに移動します。</p>
+  </div>
+</dialog>
 <div class="fcta" id="fcta" aria-hidden="true">
   <p class="fcta__txt">初回限定 4点セット<br><strong>¥7,980</strong> 送料無料</p>
   <a class="btn btn--sm" href="#offer" tabindex="-1"><svg class="btn__cart" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 3h2.2l1.9 9.2h9.4L17.4 6H5"/><circle cx="7.5" cy="16" r="1.2"/><circle cx="14" cy="16" r="1.2"/></svg>試してみる</a>
@@ -832,6 +912,32 @@ plist.addEventListener('scroll', () => { const w = plist.firstElementChild.offse
 // before / after
 $$('[data-ba]').forEach(f => { const i = $('input', f); const set = () => f.style.setProperty('--x', i.value + '%'); i.addEventListener('input', set); set(); });
 
+// phone menu
+const burger = $('.hd__burger'), mnav = $('#mnav');
+const setMenu = open => {
+  burger.setAttribute('aria-expanded', open); burger.setAttribute('aria-label', open ? 'メニューを閉じる' : 'メニューを開く');
+  hd.classList.toggle('menu-open', open); document.body.classList.toggle('menu-open', open);
+  if (open) { mnav.hidden = false; requestAnimationFrame(() => mnav.classList.add('open')); window.lenis?.stop(); }
+  else { mnav.classList.remove('open'); setTimeout(() => { if (!mnav.classList.contains('open')) mnav.hidden = true; }, 400); window.lenis?.start(); }
+};
+burger.addEventListener('click', () => setMenu(burger.getAttribute('aria-expanded') !== 'true'));
+$$('a', mnav).forEach(a => a.addEventListener('click', () => setMenu(false)));
+addEventListener('keydown', e => { if (e.key === 'Escape' && burger.getAttribute('aria-expanded') === 'true') { setMenu(false); burger.focus(); } });
+addEventListener('resize', () => { if (innerWidth > 860 && burger.getAttribute('aria-expanded') === 'true') setMenu(false); });
+
+// "other shops" → shared where-to-buy dialog
+const dlg = $('#buydlg');
+let dlgFrom = null;
+$$('.pbuy').forEach(b => b.addEventListener('click', () => {
+  dlgFrom = b;
+  const img = $('[data-dlg=img]', dlg); img.src = b.dataset.img; img.alt = b.dataset.name;
+  $('[data-dlg=cat]', dlg).textContent = b.dataset.cat; $('[data-dlg=name]', dlg).textContent = b.dataset.name; $('[data-dlg=meta]', dlg).textContent = b.dataset.meta;
+  if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
+  window.lenis?.stop();
+}));
+dlg.addEventListener('click', e => { if (e.target === dlg || e.target.closest('[data-close]')) dlg.close(); }); // backdrop or ×
+dlg.addEventListener('close', () => { window.lenis?.start(); dlgFrom?.focus(); });
+
 // faq
 $$('.faq dt button').forEach(b => b.addEventListener('click', () => {
   const open = b.getAttribute('aria-expanded') === 'true';
@@ -851,7 +957,7 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* ---------- smooth scroll ---------- */
 let lenis;
 if (!reduce && window.Lenis) {
-  lenis = new Lenis({ lerp: 0.1 });
+  lenis = new Lenis({ lerp: 0.1 }); window.lenis = lenis;
   lenis.on('scroll', ScrollTrigger.update);
   gsap.ticker.add(t => lenis.raf(t * 1000));
   gsap.ticker.lagSmoothing(0);
@@ -905,10 +1011,23 @@ const placeTri = () => {
 };
 placeTri(); addEventListener('resize', placeTri);
 let curRel = -1;
-const setRel = i => {
-  if (i === curRel) return; curRel = i;
-  triItems.forEach((t, k) => t.classList.toggle('on', k === i));
-  relDesc.forEach((t, k) => t.classList.toggle('on', k === i));
+const relDrop = $('.drop');
+const setRel = (i, showText = true) => {
+  if (i !== curRel) {
+    curRel = i; triItems.forEach((t, k) => t.classList.toggle('on', k === i));
+    relDrop.classList.remove('drip'); void relDrop.offsetWidth; relDrop.classList.add('drip');
+  }
+  relDesc.forEach((t, k) => t.classList.toggle('on', showText && k === i));
+};
+// scroll only decides which item is shown; the turn plays at a fixed, calm speed (1.6s) however fast you scroll
+const relState = { deg: 0 }; let relTarget = 0, relTween;
+const goRel = idx => {
+  if (idx === relTarget) return; relTarget = idx;
+  setRel(curRel, false);                                   // hide the text while turning
+  relTween?.kill();
+  relTween = gsap.to(relState, { deg: idx * 120, duration: 1.6, ease: 'power2.inOut',
+    onUpdate: () => setTriRotation(relState.deg),
+    onComplete: () => setRel(idx, true) });
 };
 const setTriRotation = deg => {
   gsap.set(triRot, { rotation: deg });
@@ -972,19 +1091,19 @@ mm.add({ motion: '(prefers-reduced-motion: no-preference)', mobile: '(max-width:
 
 
   /* 4 steps: pin + scrub */
-  ScrollTrigger.create({ trigger: '[data-steps]', start: 'top top', end: () => '+=' + innerHeight * 3, pin: true, scrub: true, anticipatePin: 1,
+  ScrollTrigger.create({ trigger: '[data-steps]', start: 'top top', end: () => '+=' + innerHeight * 3, pin: true, scrub: true, anticipatePin: 1, refreshPriority: 2,
     onUpdate: s => { wprog.style.strokeDashoffset = L * (1 - s.progress); setStep(Math.min(3, Math.floor(s.progress * 3.999))); } });
 
   /* reliance: rotate triangle on scroll */
-  const relST = ScrollTrigger.create({ trigger: '[data-rel]', start: 'top top', end: () => '+=' + innerHeight * 2.4, pin: true, scrub: .8, anticipatePin: 1,
-    snap: { snapTo: [0, .5, 1], duration: { min: .3, max: .8 }, ease: 'power2.inOut' },
-    onUpdate: s => { const deg = s.progress * 240; setTriRotation(deg); setRel(Math.round(s.progress * 2)); } });
+  const relST = ScrollTrigger.create({ trigger: '[data-rel]', start: 'top top', end: () => '+=' + innerHeight * 3, pin: true, anticipatePin: 1, refreshPriority: 1,
+    onUpdate: s => goRel(Math.min(2, Math.floor(s.progress * 3))) });
 
   /* closing */
   gsap.fromTo('[data-closing-img]', { scale: 1.2 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: '.closing', start: 'top bottom', end: 'center center', scrub: true } });
 
 
-  return () => { setTriRotation(0); };
+  ScrollTrigger.sort();
+  return () => { relTween?.kill(); relState.deg = 0; relTarget = 0; setTriRotation(0); };
 });
 
 addEventListener('load', () => { placeTri(); ScrollTrigger.refresh(); });
